@@ -16,6 +16,7 @@
 
 - `data.js`：級・モンスターの種類・能力・音
 - `stage.js`：3Dと演出
+- `monsters.js`：モンスターの形（追加分）
 - `game.js`：進行・手帳
 - `card.js`：カードの絵
 - `list.*`：一覧ページ

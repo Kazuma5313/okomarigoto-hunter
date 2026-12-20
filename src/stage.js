@@ -267,6 +267,7 @@ function putBook(r) {
 /* ---------- モンスター ---------- */
 const bend = (g, k) => { const p = g.attributes.position; g.computeBoundingBox(); const a = g.boundingBox.min.y, h = g.boundingBox.max.y - a; for (let i = 0; i < p.count; i++) { const t = (p.getY(i) - a) / h; p.setX(i, p.getX(i) + k * t * t); } g.computeVertexNormals(); return g; };
 const blob = (f, seg = 64) => { const g = new THREE.SphereGeometry(1, seg, seg * .7 | 0).rotateY(-1.5708), p = g.attributes.position, v = V(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); f(v); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; };
+/*EXTRA*/
 function buildMonster(sp) {
   const T = TYPES[sp.type] || TYPES.moya, rnd = rngOf(sp.seed || 1), g = new THREE.Group(), body = new THREE.Group(), anim = []; g.add(body);
   const base = C(T.col).offsetHSL((rnd() - .5) * .07, .06, -.07 + (rnd() - .5) * .05), dk = base.clone().multiplyScalar(.35), lt = base.clone().lerp(C('#fff'), .45);
@@ -289,7 +290,7 @@ function buildMonster(sp) {
   const limb = (x, y, z, r, l, rz, m = skin) => { const o = add(new THREE.CapsuleGeometry(r, l, 6, 16), m, x, y, z); o.rotation.z = rz; anim.push(t => o.rotation.z = rz + .16 * Math.sin(t * 2.6 + x * 3)); return o; };
   const horn = (x, y, z, h, rz, k) => { const o = add(bend(new THREE.ConeGeometry(h * .24, h, 18, 8), k), bone, x, y, z); o.rotation.z = rz; };
   const glyph = (ch, n, rad, sz, col = '#fff') => { const c = document.createElement('canvas'); c.width = c.height = 128; const q = c.getContext('2d'); q.font = ch === '…' ? '900 120px "Zen Kaku Gothic New",sans-serif' : '104px "Reggae One",sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = col; q.fillText(ch, 64, 70); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthWrite: false })); s.scale.setScalar(sz * (.7 + .5 * rnd())); body.add(s); const o = i / n * 6.283; anim.push(t => s.position.set(Math.cos(t * .7 + o) * rad, .35 + .9 * Math.sin(o * 2.3) + .15 * Math.sin(t * 2 + o), Math.sin(t * .7 + o) * rad * .8)); } };
-  const ty = sp.type; let top = 1.05;
+  const ty = sp.type; let top = 1.05, horns = !['karada', 'machi', 'tabe', 'tsuzuku'].includes(ty);
   if (ty === 'wasure') {
     skin.transparent = true; skin.opacity = .93; add(blob(v => { const a = Math.atan2(v.z, v.x); if (v.y < 0) { const k = -v.y; const s = 1 + k * .55 + .16 * k * Math.sin(a * 6); const l = Math.hypot(v.x, v.z) || 1, r = Math.max(l, k > .02 ? .86 * Math.min(1, l * 3 + .1) : l); v.x = v.x / l * r * s; v.z = v.z / l * r * s; v.y = -k * 1.35 + .1 * Math.sin(a * 6); } }), skin, 0, .2, 0, .98); anim.push(t => { body.children[0].rotation.y = .12 * Math.sin(t * 2); });
     eye(-.36, .45, .78, .27, -.1, .1); eye(.36, .5, .78, .22, -.1, .1); add(S, new THREE.MeshStandardMaterial({ color: '#12333a' }), 0, -.02, .97, .15, .22, .08); limb(-1.1, 0, .25, .15, .35, -.9); limb(1.1, .1, .25, .15, .35, .9); glyph('？', 4, 1.6, .55, '#ffffff'); top = 1.1;
@@ -349,11 +350,13 @@ function buildMonster(sp) {
     const wx = new THREE.MeshPhysicalMaterial({ color: '#fff0d6', roughness: .4, clearcoat: .4, emissive: '#ff9d42', emissiveIntensity: .12 }); add(new THREE.CylinderGeometry(.82, .92, 1.9, 40), wx, 0, -.35, 0); add(new THREE.TorusGeometry(.74, .12, 14, 40), wx, 0, .6, 0).rotation.x = 1.5708; for (let i = 0; i < 11; i++) { const a = i / 11 * 6.283, l = .25 + rnd() * .65; add(new THREE.CapsuleGeometry(.12, l, 6, 12), wx, Math.cos(a) * .84, .52 - l / 2, Math.sin(a) * .84); } add(new THREE.CylinderGeometry(1.25, 1.1, .16, 44), metal('#e0a13c', .3), 0, -1.36, 0); add(new THREE.TorusGeometry(.26, .07, 12, 28), metal('#e0a13c', .3), 1.42, -1.3, 0); add(new THREE.CylinderGeometry(.035, .035, .34, 8), black, 0, .78, 0);
     const fl = k => new THREE.LatheGeometry([[0, -.3], [.2, -.2], [.27, 0], [.2, .25], [.08, .55], [0, .78]].map(([x, y]) => new THREE.Vector2(x * k, y * k)), 28), f1 = add(fl(1), new THREE.MeshBasicMaterial({ color: '#ff8a1f', transparent: true, opacity: .85 }), 0, 1.12, 0), f2 = add(fl(.6), new THREE.MeshBasicMaterial({ color: '#fff3b0' }), 0, 1.06, .06); anim.push(t => { const k = 1 + .13 * Math.sin(t * 9) + .08 * Math.sin(t * 23); f1.scale.set(1, k, 1); f2.scale.set(1, k * .95, 1); f1.rotation.z = .12 * Math.sin(t * 4); });
     eye(-.35, .0, .78, .28, 1.4, .05); eye(.35, .0, .78, .28, 1.4, .05); add(S, new THREE.MeshStandardMaterial({ color: '#3a140a' }), 0, -.48, .86, .2, .1, .08); limb(-1.08, -.45, .15, .13, .4, -.6); limb(1.08, -.45, .15, .13, .4, .6); top = .75;
+  } else if (EXTRA[ty]) {
+    [top, horns] = EXTRA[ty]({ add, eye, mouth, limb, glyph, anim, rnd, skin, dark, light, black, S, body });
   } else {
     for (let i = 0; i < 20; i++) { const a = i * 2.4, y = 1 - i / 19 * 2, q = Math.sqrt(1 - y * y), r = .42 + rnd() * .22; const o = add(S, i % 5 ? skin : light, Math.cos(a) * q * .72, y * .68, Math.sin(a) * q * .6, r); anim.push(t => o.scale.setScalar(r * (1 + .09 * Math.sin(t * 2 + i)))); } eye(0, .16, .88, .5, .3, 0); mouth(0, -.6, .98, .34, .13, 5); limb(-1.2, -.1, .2, .16, .3, -1); limb(1.2, -.1, .2, .16, .3, 1); top = 1.05;
   }
   const d = sp.scope || 1;
-  if (d >= 2 && !['karada', 'machi', 'tabe', 'tsuzuku'].includes(ty)) { const x = ty === 'jikan' ? .2 : .55; horn(-x, top + .15, 0, .6, .45, -.14); horn(x, top + .15, 0, .6, -.45, .14); }
+  if (d >= 2 && horns) { const x = ty === 'jikan' ? .2 : .55; horn(-x, top + .15, 0, .6, .45, -.14); horn(x, top + .15, 0, .6, -.45, .14); }
   if (d >= 3) { const cr = add(new THREE.TorusGeometry(.42, .06, 10, 30), metal('#ffcf4a'), 0, top + (ty === 'karada' ? 1.1 : .55), 0); cr.rotation.x = 1.5708; for (let i = 0; i < 6; i++) { const a = i * 1.047; add(new THREE.ConeGeometry(.1, .34, 4), metal('#ffcf4a'), Math.cos(a) * .42, top + (ty === 'karada' ? 1.27 : .72), Math.sin(a) * .42); } body.scale.setScalar(1.1); }
   g.userData = { anim, eyes, body, mats: [skin, dark, light] };
   return g;

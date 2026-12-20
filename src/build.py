@@ -19,7 +19,7 @@ html = f'''<!DOCTYPE html>
 <script>
 {r('game.js')}</script>
 <script type="module">
-{r('stage.js')}</script>
+{r('stage.js').replace('/*EXTRA*/', r('monsters.js'))}</script>
 </body></html>
 '''
 (d.parent / 'index.html').write_text(html, encoding='utf-8'); 
@@ -27,7 +27,7 @@ def swap(h, a, b, new):
     i = h.index(a) + len(a); return h[:i] + new + h[h.index(b, i):]
 # 確認用の一覧。級やモンスターの設定はゲームと同じ data.js から読む
 li = swap(html, '<title>', '</title>', 'お困りごとハンター 一覧')
-li = swap(li, 'name="claude:search" content="', '"', 'お困りごとハンターの確認用一覧。7つの級と手帳の見た目、必要な実績、16種類のモンスター、9つの能力、カードのレア度を絵つきで並べた設定資料。')
+li = swap(li, 'name="claude:search" content="', '"', 'お困りごとハンターの確認用一覧。7つの級と手帳の見た目、必要な実績、32種類のモンスター、9つの能力、カードのレア度を絵つきで並べた設定資料。')
 li = swap(li, '<style>\n', '</style>', r('list.css')); li = swap(li, '</head><body>\n', '<script>', r('list.html'))
 li = li.replace(r('game.js'), r('list.js')); (d.parent / 'list.html').write_text(li, encoding='utf-8')
 # 手元で確認する用（合言葉なしでひらく。GitHubには上げない）
