@@ -1,0 +1,79 @@
+<canvas id="gl" aria-hidden="true"></canvas>
+<p id="load" role="status">手帳を取り出しています</p>
+<div id="speed" aria-hidden="true"></div>
+
+<header id="hud">
+  <h1>お困りごとハンター</h1>
+  <div class="tools"><button id="btnEvo" class="ghost"><span>手帳の</span>進化を見る</button><button id="btnSound" class="ghost" aria-pressed="true">音：オン</button></div>
+</header>
+
+<main id="home">
+  <div id="rankbar">
+    <p id="rankNow"></p>
+    <div class="meter" role="img" aria-label="次の級までの実績"><i id="rankFill"></i></div>
+    <p id="rankNext"></p>
+  </div>
+  <div class="dock">
+    <button id="btnOpen" class="sub">手帳をひらく</button>
+    <button id="btnNew" class="go">お困りごとを見つけた！</button>
+  </div>
+</main>
+
+<section id="compose" class="panel" hidden aria-labelledby="cmpH">
+  <h2 id="cmpH">どんなお困りごとを見つけた？</h2>
+  <div class="say"><textarea id="inTrouble" rows="3" maxlength="120" placeholder="例：朝、忘れ物をして家に戻ることが多い"></textarea><button type="button" class="mic" data-for="inTrouble" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>声で入力</span></button></div>
+  <p class="small">思いつかないときは、ここから選べます</p>
+  <div id="chips"></div>
+  <div class="row"><button class="sub" data-home>もどる</button><button id="btnCatch" class="go">正体をあばく！</button></div>
+  <p id="aiNote" class="small" hidden>名前と能力は、Claudeがあなたの言葉から考えます。</p>
+</section>
+
+<section id="appear" class="stagetext" hidden>
+  <p id="apType"></p><h2 id="apName"></h2><p id="apText"></p>
+  <button id="btnSeal" class="go">手帳に封じこめる</button>
+</section>
+
+<section id="battle" class="panel" hidden aria-labelledby="btQ">
+  <div class="foe"><strong id="btName"></strong><div class="hp"><i id="btHp"></i></div></div>
+  <p id="btText"></p>
+  <h2 id="btQ"></h2>
+  <p id="btHint" class="small"></p>
+  <div id="btScope" role="radiogroup" aria-label="困っている人の広さ"></div>
+  <div class="say"><textarea id="inAns" rows="2" maxlength="160" aria-labelledby="btQ"></textarea><button type="button" class="mic" data-for="inAns" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>声で入力</span></button></div>
+  <div class="row"><button id="btnFlee" class="sub">いったん逃げる</button><button id="btnHit" class="go">こうげき！</button></div>
+</section>
+
+<section id="book" class="over" hidden aria-label="ハンター手帳">
+  <div id="tome">
+    <nav id="tabs"><button data-tab="lic">ライセンス</button><button data-tab="log">お困りごと</button><button data-tab="cards">能力カード</button></nav>
+    <i class="cor a"></i><i class="cor b"></i><i class="cor c"></i><i class="cor d"></i>
+    <div id="spread"><article id="pgL" class="page l"></article><article id="pgR" class="page r"></article><div id="leaf" aria-hidden="true"></div></div>
+  </div>
+  <div id="pager"></div>
+  <button id="btnClose" class="sub">手帳をとじる</button>
+</section>
+
+<section id="viewer" class="over" hidden aria-label="能力カード">
+  <p id="vwHead"></p>
+  <div id="tilt"><div id="card"><img id="cardImg" alt=""><i class="holo"></i><i class="shine"></i><div class="back"></div></div></div>
+  <div id="vwAct" class="row"></div>
+</section>
+
+<section id="tryout" class="over dim" hidden aria-labelledby="tryH">
+  <div class="sheet"><h2 id="tryH">やってみて、どうだった？</h2><p id="tryPlan"></p>
+  <div class="say"><textarea id="inTry" rows="3" maxlength="160" placeholder="例：3日つづいた。4日目は忘れた"></textarea><button type="button" class="mic" data-for="inTry" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>声で入力</span></button></div>
+  <p class="small">うまくいかなくても実績になります。気づいたことを書いておけば、次に使えます。</p>
+  <div class="row"><button id="tryNo" class="sub">まだやっていない</button><button id="tryYes" class="go">カードを覚醒させる</button></div></div>
+</section>
+
+<section id="rankup" hidden aria-live="polite"><p id="ruA">ハンターライセンス</p><h2 id="ruB"></h2><p id="ruC"></p><button id="btnRu" class="go">手帳を受け取る</button></section>
+
+<section id="evo" hidden aria-label="手帳の進化">
+  <p id="evMat"></p><h2 id="evName"></h2><p id="evNeed"></p>
+  <div class="row"><button id="evPrev" class="sub" aria-label="前の級">◀</button><button id="evPlay" class="go">昇級の演出を見る</button><button id="evNext" class="sub" aria-label="次の級">▶</button></div>
+  <button id="evClose" class="ghost">自分の手帳にもどる</button>
+</section>
+
+<section id="ask" class="over dim" hidden role="alertdialog" aria-labelledby="askT"><div class="sheet"><h2 id="askT"></h2><p id="askB"></p><div class="row"><button id="askNo" class="sub">やめる</button><button id="askYes" class="go"></button></div></div></section>
+<div id="toast" role="status"></div>
+<section id="secret" hidden aria-label="モンスターと手帳の一覧"><button id="secretClose" class="go">ゲームにもどる</button><iframe id="secretFrame" title="モンスターと手帳の一覧"></iframe></section>

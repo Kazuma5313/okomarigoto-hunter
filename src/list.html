@@ -1,0 +1,12 @@
+<canvas id="gl" hidden></canvas>
+<form id="gate"><h1>お困りごとハンター 一覧</h1><label for="word">魔法の言葉を入れると、ひらきます</label><input id="word" autocomplete="off" autocapitalize="off" spellcheck="false"><button>ひらく</button><p id="gateMsg" role="status"></p></form>
+<div id="all" hidden>
+<header><h1>お困りごとハンター 一覧</h1><p>級・モンスター・能力・カードの中身をまとめたページです。ゲームと同じ設定から作っているので、ここに載っている内容がそのまま遊びに出ます。</p>
+<nav><a href="#kyu">級と手帳</a><a href="#point">実績のたまり方</a><a href="#monster">モンスター</a><a href="#power">能力</a><a href="#rare">カードのレア度</a></nav></header>
+<section id="kyu"><h2>級と手帳</h2><p>実績がたまると昇級し、手帳の表紙と中のページが両方変わります。動く手帳と昇級の演出は、ゲーム右上の「手帳の進化を見る」で確認できます。</p><div id="ranks"></div></section>
+<section id="point"><h2>実績のたまり方</h2><div class="steps"><div><b>＋1</b><h3>困りごとを解決する</h3><p>3つの質問に答えてモンスターを倒すと、能力カードが1枚手に入ります。</p></div><div><b>＋1</b><h3>実際にやってみる</h3><p>結果をひとこと書くと、カードが覚醒します。うまくいかなくても実績になります。</p></div></div>
+<h3>モンスターにいどむときの3つの質問</h3><ol><li>だれが、どんなときに困ってる？（困っている人の広さも選ぶ）</li><li>なぜ起きてる？ 本当の原因は？</li><li>どう解決する？ 最初の一歩は？</li></ol></section>
+<section id="monster"><h2>モンスター <span id="mCount"></span></h2><p>書いた言葉から種類が決まります。Claudeが使えるときは文の意味から種類を選び、名前もその場で考えます。使えないときは下の「反応する言葉」で種類を選び、「名前」のどれかがつきます。まわりの人の困りごとだと角がはえ、まちや社会の困りごとだと王冠がつきます（一部の種類は角なし）。</p><div id="mons"></div></section>
+<section id="power"><h2>能力</h2><p>「どう解決する？」の答えから決まります。同じ能力を何度も使うとレベルが上がります。Claudeが使えるときは、答えに合わせたカード名と説明になります。</p><div id="fams"></div></section>
+<section id="rare"><h2>カードのレア度</h2><p>困っている人の広さで決まり、やってみると1段上がります。</p><div class="scroll"><table><thead><tr><th>困っている人</th><th>解決したとき</th><th>やってみたあと</th></tr></thead><tbody><tr><td>自分・ひとり</td><td>R</td><td>SR</td></tr><tr><td>まわりの人</td><td>SR</td><td>SSR</td></tr><tr><td>まち・社会</td><td>SSR</td><td>UR</td></tr></tbody></table></div><div id="cards"></div></section>
+</div>
